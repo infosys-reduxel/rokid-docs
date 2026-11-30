@@ -346,7 +346,8 @@ The **CXR-L SDK** is for building **standalone apps that replace the default Rok
 | Property | Value |
 |----------|-------|
 | **Maven Artifact (current decompile)** | `com.rokid.cxr:client-l:1.0.1` |
-| **Maven Artifact (latest)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
+| **Maven Artifact (latest)** | `com.rokid.cxr:client-l:1.1.2` (official changelog 2026-09-08) |
+| **Maven Artifact (latest v1.0.x)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
 | **Size** | 70,543 bytes (1.0.4 AAR); 65,494 bytes (1.0.3 AAR) |
 | **Min SDK** | 28 (1.0.1–1.0.2) / **31** (1.0.3+) |
 | **Target SDK** | 28 (1.0.1–1.0.3); not declared in AAR from 1.0.4 |
@@ -359,6 +360,8 @@ class CXRLink(context: Context) : ExternalAppClient(context)
 ```
 
 `CXRLink` extends `ExternalAppClient`, which binds to `IMediaStreamService` via Android AIDL for media streaming and AI app integration.
+
+> **Note:** the v1.1.x line (current: 1.1.2) reworks the architecture — apps no longer connect to the glasses directly and use a `CxrSessionManager`-based session API instead of the `CXRLink` flow shown here. The entry point and API reference in this repository still describe v1.0.x; see the [release notes](cxr-l/release-notes.md) for the official v1.1.x changelog and migration notes.
 
 > [Full API reference](cxr-l/api-reference.md) · [Release notes](cxr-l/release-notes.md)
 
