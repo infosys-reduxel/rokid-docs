@@ -1,8 +1,8 @@
 # Audio Recording (Bare-Metal)
 
-> Source: <https://custom.rokid.com/prod/rokid_web/57e35cd3ae294d16b1b8fc8dcbb1b7c7/pc/cn/13083daf77dd40bf84cf5c59711e987a.html> (Chinese, fetched 2026-05-29)
+> Source: <https://custom.rokid.com/prod/rokid_web/ff28c865a9634876be98cbc293588460/pc/cn/a38e99d9ab364a13abd506f6cfed2856.html?documentId=2650c9d9ea964097bd65fd73d0c0ebe8> ("原始音频", Chinese, fetched 2026-11-30)
 >
-> **Doc version: v0.0.1 (2026-03-01)**
+> **Doc version: v1.0.0 (2026-06-05)**. The full reference implementation and its notes are retained from doc v0.0.1 (2026-03-01, fetched 2026-05-29 from <https://custom.rokid.com/prod/rokid_web/57e35cd3ae294d16b1b8fc8dcbb1b7c7/pc/cn/13083daf77dd40bf84cf5c59711e987a.html>) and are marked as such.
 
 This page covers 8-channel microphone capture on Rokid Glasses from a bare-metal Android app. For the broader context (dev environment, ADB enablement, reserved system gestures), see the [Bare-Metal Development Guide](./development-guide.md). The reference implementation reuses the `KeyReceiver` from [Button Broadcasts](./key-broadcasts.md) to start and stop recording on a side-button click.
 
@@ -18,7 +18,52 @@ Rokid Glasses exposes an **8-channel audio recording configuration** (`ChannelMa
 | **2, 3, 4, 5** | **Raw audio** from the 4 microphone capsules on Rokid Glasses. Use these for custom DSP, beamforming experiments, or per-capsule analysis. |
 | **6, 7** | **Hardware echo reference** — playback reference signal used by the AEC. Useful when implementing your own echo cancellation in place of the system's. |
 
-### Reference implementation
+### Recommended parameters (v1.0.0)
+
+Use the standard `android.media.AudioRecord` and specify the device channel mask through `AudioFormat.Builder.setChannelMask(...)`.
+
+| Parameter | Recommended value |
+|-----------|-------------------|
+| ChannelMask | `0x6000FC` |
+| Sample rate | 16000 Hz |
+| Encoding | `ENCODING_PCM_16BIT` |
+| Audio source | `MediaRecorder.AudioSource.MIC` |
+
+### Prerequisites (v1.0.0)
+
+- The `RECORD_AUDIO` runtime permission.
+- Optional: listen for the click broadcast described in [Buttons, Wearing, and Folding](./key-broadcasts.md) to toggle recording.
+
+### Minimal example (v1.0.0)
+
+```kotlin
+val channelMask = 0x6000FC
+val recorder = AudioRecord.Builder()
+    .setAudioSource(MediaRecorder.AudioSource.MIC)
+    .setAudioFormat(
+        AudioFormat.Builder()
+            .setSampleRate(16_000)
+            .setChannelMask(channelMask)
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .build()
+    )
+    .build()
+recorder.startRecording()
+// read(buffer) on a background thread and write to a PCM file
+```
+
+### Practical advice (v1.0.0)
+
+- Call `stop()` + `release()` when the page exits to avoid leaks.
+- When writing large files, mind the storage path and permissions (scoped storage on Android 10+).
+
+### Sample (v1.0.0)
+
+`GlassesBareDevSample` → the "原始音频" (Raw audio) page: the click broadcast toggles recording, and the status area shows the PCM path. See [GlassesBareDevSample: Project and Page Guide](./sample-project.md).
+
+### Reference implementation (from doc v0.0.1)
+
+> Retained from the earlier upstream doc v0.0.1; the v1.0.0 page replaces it with the minimal example above. It uses the legacy `KeyReceiver` shown in the [legacy section of Buttons, Wearing, and Folding](./key-broadcasts.md#legacy-reference-implementation-doc-v001).
 
 ```kotlin
 package com.rokid.cxrssdksamples.activities.audioRecord
@@ -178,16 +223,17 @@ class AudioRecordViewModel : ViewModel() {
 }
 ```
 
-### Notes
+### Notes (on the v0.0.1 reference implementation)
 
 - The output is **interleaved PCM** at 16 kHz, 16-bit, 8 channels — so each frame is `8 channels × 2 bytes = 16 bytes`. Writing `BUFFER_SIZE = 1024` bytes at a time corresponds to 64 frames per write (~4 ms of audio).
 - The recording is written as raw `.pcm` (no WAV header) into `/sdcard/Audio/`. To play back, open it in a tool like Audacity with the same parameters (16 kHz, 16-bit signed, 8 channels, interleaved).
-- The reference code only registers the 6 single-finger broadcast actions on `IntentFilter`. If you also need the two-finger or settings actions, mirror the full filter from [Button Broadcasts](./key-broadcasts.md).
+- The reference code only registers the 6 single-finger broadcast actions on `IntentFilter`. If you also need the two-finger or settings actions, mirror the full filter from the legacy section of [Buttons, Wearing, and Folding](./key-broadcasts.md#legacy-reference-implementation-doc-v001).
 - `MediaRecorder.AudioSource.MIC` is used; the channel mask is what unlocks the 8-channel layout. Other audio sources (e.g. `VOICE_RECOGNITION`) have not been verified to respect the same channel mask.
 
 ## Related docs
 
 - [Bare-Metal Development Guide](./development-guide.md) — overview, dev environment, ADB enablement.
-- [Button Broadcasts](./key-broadcasts.md) — `KeyType` enum and full action-string list used by the reference `KeyReceiver` above.
+- [Buttons, Wearing, and Folding](./key-broadcasts.md) — input event reference; its legacy section has the `KeyType` enum and full action-string list used by the reference `KeyReceiver` above.
+- [Video Recording](./video-recording.md) — records a video-only track; pair it with `AudioRecord` if you need audio.
 
 <!-- TODO: Source does not document the per-channel sample format (signed vs. unsigned, byte order). Confirm against a firmware-side decompiled trace or capture a sample and inspect. -->
