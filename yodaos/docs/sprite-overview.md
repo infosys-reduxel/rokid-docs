@@ -76,6 +76,8 @@ See: [CXR-S SDK overview](../../cxr-s/brief.md)
 ## FAQ
 
 > This FAQ was updated from the upstream `developerdoc.rokid.com/sprite` page (fetched 2026-06-08). The upstream page focuses on CXR-L and bare-metal development; the earlier CXR-M/CXR-S Q&As have been replaced by the content below. Maven `client-l` is at 1.0.4 as of 2026-06-25; the portal FAQ has not yet been updated to reflect this.
+>
+> **Status as of 2026-11-30.** The current CXR-L release is `client-l:1.1.2` (official changelog dated 2026-09-08), an architectural rework; the CXR-L answers below describe the v1.0.x API (`CXRLink`, `customViewOpen`, `appStart`, `client-l:1.0.4`, `minSdk 31+`) and have not been refreshed — see the [CXR-L release notes](../../cxr-l/release-notes.md). Bare-metal documentation is now at v1.0.0 — see the [bare-metal development guide](../../cxr-baremetal/development-guide.md). When the upstream page was re-fetched on 2026-11-30 its FAQ section displayed a different, shorter set of four CXR-M / CXR-S questions; that difference has not been reconciled here.
 
 **Q: What are the main capabilities of the CXR-L SDK?**
 

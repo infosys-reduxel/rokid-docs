@@ -28,8 +28,14 @@
 
 - **Bare-Metal (no CXR SDK)**
   - [Development guide](/cxr-baremetal/development-guide.md)
-  - [Button broadcasts](/cxr-baremetal/key-broadcasts.md)
+  - [Sample project](/cxr-baremetal/sample-project.md)
+  - [UI design spec](/cxr-baremetal/ui-design-spec.md)
+  - [Buttons, wearing, and folding](/cxr-baremetal/key-broadcasts.md)
   - [Audio recording](/cxr-baremetal/audio-recording.md)
+  - [Photo capture](/cxr-baremetal/photo-capture.md)
+  - [Video recording](/cxr-baremetal/video-recording.md)
+  - [Camera preview outlining](/cxr-baremetal/camera-preview-outlining.md)
+  - [IMU and sensors](/cxr-baremetal/imu-sensors.md)
 
 - **YodaOS Platform**
   - [Overview](/yodaos/docs/overview.md)

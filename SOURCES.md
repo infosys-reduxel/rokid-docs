@@ -35,13 +35,14 @@ Reverse-engineered YodaOS content is derived from the following shipped build
 ## Upstream sources
 
 The following upstream sources are monitored for changes. Versions noted are the
-last known as of **2026-05-29**.
+last known as of **2026-11-30**.
 
 | Source | Kind | Covers | Notes |
 |---|---|---|---|
 | [ar.rokid.com](https://ar.rokid.com) | Developer portal | CXR-M/S/L, YodaOS | Top-level portal. `/sdk` iframe-wraps `developerdoc.rokid.com`. |
 | [developerdoc.rokid.com/sdk](https://developerdoc.rokid.com/sdk?lang=zh) | Developer portal | CXR-M/S/L, baremetal | Actual SDK landing. Tabs: CXR-L / CXR-M / 眼镜端裸机开发 (baremetal), under the YodaOS-Sprite top tab. |
 | [developerdoc.rokid.com/sprite](https://developerdoc.rokid.com/sprite) | Developer portal | YodaOS-Sprite | YodaOS-Sprite open API / SDK index. |
+| [custom.rokid.com](https://custom.rokid.com/prod/rokid_web/) | Doc CMS | CXR-M/L, baremetal | Per-SDK detail documentation, reached from the "查看文档" buttons on the SDK landing page. |
 | [maven.rokid.com](https://maven.rokid.com/repository/maven-public/) | Maven | CXR-M/S/L | Canonical "what shipped" for SDK AAR/JAR versions. Maven leads the portal landing pages by ~1 minor. |
 | [github.com/Rokid-AR](https://github.com/Rokid-AR) | GitHub org | CXR-M/S/L | AR Glasses sample-app / SDK demos. |
 | [github.com/RokidGlass](https://github.com/RokidGlass) | GitHub org | CXR / YodaOS / HW | "Rokid Glass Developer Docs and SDK" (older Glass 2 overlap TBD). |
@@ -51,10 +52,10 @@ last known as of **2026-05-29**.
 
 | Artifact | Maven (shipped) | Portal landing |
 |---|---|---|
-| `com.rokid.cxr:client-m` | 1.2.1 | 1.1.0 |
-| `com.rokid.cxr:client-l` | 1.0.2 | 1.0.1 |
-| `com.rokid.cxr:cxr-service-bridge` | 1.0 | — |
-| 眼镜端裸机开发 (baremetal) | — | 0.0.1 (2026-03-01) |
+| `com.rokid.cxr:client-m` | 1.2.2 | 1.1.0 (2026-04-01) |
+| `com.rokid.cxr:client-l` | 1.1.2 | 1.1.2 (2026-09-08) |
+| `com.rokid.cxr:cxr-service-bridge` | 1.10.2 | — |
+| 眼镜端裸机开发 (baremetal) | — | 1.0.0 (2026-06-05) |
 
 > The canonical machine-readable registry that drives upstream monitoring lives
 > at `.claude/agents/rokid-sources.md` in this repository.

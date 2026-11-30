@@ -115,9 +115,15 @@ rokid-docs/
 │   └── release-notes.md            # SDK changelog
 │
 ├── cxr-baremetal/                  # Bare-metal Android dev on Rokid Glasses (no CXR SDK)
-│   ├── development-guide.md        # Reserved interactions + dev environment
-│   ├── key-broadcasts.md           # Hardware-button Intent broadcasts
-│   └── audio-recording.md          # 8-channel mic recording (ChannelMask 0x6000FC)
+│   ├── development-guide.md        # Introduction + quick start (env, ADB, sample build)
+│   ├── sample-project.md           # GlassesBareDevSample structure and pages
+│   ├── ui-design-spec.md           # 480 × 640 display, safe area, wireframe UI
+│   ├── key-broadcasts.md           # Buttons, touchpad, wearing/folding (broadcasts + KeyEvent)
+│   ├── audio-recording.md          # 8-channel mic recording (ChannelMask 0x6000FC)
+│   ├── photo-capture.md            # CameraX ImageCapture
+│   ├── video-recording.md          # CameraX VideoCapture
+│   ├── camera-preview-outlining.md # Real-time edge-detection preview (OpenGL ES 2.0)
+│   └── imu-sensors.md              # Six-axis IMU via SensorManager
 │
 └── yodaos/                         # YodaOS platform documentation
     ├── docs/
@@ -346,7 +352,8 @@ The **CXR-L SDK** is for building **standalone apps that replace the default Rok
 | Property | Value |
 |----------|-------|
 | **Maven Artifact (current decompile)** | `com.rokid.cxr:client-l:1.0.1` |
-| **Maven Artifact (latest)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
+| **Maven Artifact (latest)** | `com.rokid.cxr:client-l:1.1.2` (official changelog 2026-09-08) |
+| **Maven Artifact (latest v1.0.x)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
 | **Size** | 70,543 bytes (1.0.4 AAR); 65,494 bytes (1.0.3 AAR) |
 | **Min SDK** | 28 (1.0.1–1.0.2) / **31** (1.0.3+) |
 | **Target SDK** | 28 (1.0.1–1.0.3); not declared in AAR from 1.0.4 |
@@ -359,6 +366,8 @@ class CXRLink(context: Context) : ExternalAppClient(context)
 ```
 
 `CXRLink` extends `ExternalAppClient`, which binds to `IMediaStreamService` via Android AIDL for media streaming and AI app integration.
+
+> **Note:** the v1.1.x line (current: 1.1.2) reworks the architecture — apps no longer connect to the glasses directly and use a `CxrSessionManager`-based session API instead of the `CXRLink` flow shown here. The entry point and API reference in this repository still describe v1.0.x; see the [release notes](cxr-l/release-notes.md) for the official v1.1.x changelog and migration notes.
 
 > [Full API reference](cxr-l/api-reference.md) · [Release notes](cxr-l/release-notes.md)
 
@@ -384,19 +393,26 @@ For apps that run directly on the glasses **without any CXR SDK** -- plain, side
 | Property | Value |
 |----------|-------|
 | **Target** | YodaOS-Sprite (Android 12, Go-edition) |
-| **Display viewport** | 480 × 640 px |
+| **Display viewport** | 480 × 640 px (recommended content area 480 × 480, y 80–560) |
 | **Connectivity** | ADB over the dedicated developer cable (the in-box charge cable is charge-only); enable ADB via the Rokid AI mobile app |
-| **Doc version** | v0.0.1 (2026-03-01) |
+| **Official sample** | `GlassesBareDevSample` (`com.rokid.glassesbaredevsample`; minSdk 31, targetSdk 36) |
+| **Doc version** | v1.0.0 (2026-06-05) |
 
-YodaOS-Sprite reserves some interactions that bare-metal apps **cannot** override (long-press the touchpad to enter the AI module, double-click for back, top button for photo, long-press top button for video). All other buttons and touchpad gestures are delivered as system broadcast Intents.
+Input reaches bare-metal apps two ways: system broadcast Intents (temple function button, two-finger touchpad gestures, touchpad long press, wearing and folding state) and standard `KeyEvent`s (touchpad one-finger tap, double tap, and swipes). The earlier doc v0.0.1 listed some interactions as not overridable; see the [development guide](cxr-baremetal/development-guide.md#reserved-system-interactions-from-doc-v001) for how v1.0.0 changes that picture.
 
 **Documentation:**
 
 | Document | Description |
 |----------|-------------|
-| [development-guide.md](cxr-baremetal/development-guide.md) | Reserved interactions, dev environment, and side-load workflow |
-| [key-broadcasts.md](cxr-baremetal/key-broadcasts.md) | Hardware-button system Intents and the `BroadcastReceiver` pattern |
+| [development-guide.md](cxr-baremetal/development-guide.md) | Introduction, runtime environment, and quick start (developer cable, ADB, building the sample) |
+| [sample-project.md](cxr-baremetal/sample-project.md) | `GlassesBareDevSample` structure, simplified input model, Hub routes |
+| [ui-design-spec.md](cxr-baremetal/ui-design-spec.md) | Monochrome green display, 480 × 480 safe area, wireframe UI and interaction conventions |
+| [key-broadcasts.md](cxr-baremetal/key-broadcasts.md) | Temple-button and touchpad events, wearing / folding broadcasts, `KeyEvent` paths |
 | [audio-recording.md](cxr-baremetal/audio-recording.md) | 8-channel mic recording (`ChannelMask = 0x6000FC`, 16 kHz, 16-bit PCM) |
+| [photo-capture.md](cxr-baremetal/photo-capture.md) | Still capture with CameraX `ImageCapture` (no viewfinder preview) |
+| [video-recording.md](cxr-baremetal/video-recording.md) | MP4 recording with CameraX `VideoCapture` |
+| [camera-preview-outlining.md](cxr-baremetal/camera-preview-outlining.md) | Real-time contour preview: CameraX Y plane → 5-stage OpenGL ES 2.0 pipeline |
+| [imu-sensors.md](cxr-baremetal/imu-sensors.md) | Six-axis IMU via `SensorManager`, axis orientation, calibration |
 
 ---
 
@@ -494,7 +510,10 @@ Each application in `yodaos/DECOMPILED-APPS/` is decompiled using both APKtool a
 | CXR-M SDK changelog | [cxr-m/release-notes.md](cxr-m/release-notes.md) |
 | YodaOS-Sprite developer portal | [yodaos/docs/sprite-overview.md](yodaos/docs/sprite-overview.md) |
 | Bare-metal Android dev on Glasses | [cxr-baremetal/development-guide.md](cxr-baremetal/development-guide.md) |
-| Hardware-button broadcast Intents | [cxr-baremetal/key-broadcasts.md](cxr-baremetal/key-broadcasts.md) |
+| Button / touchpad / wearing events on Glasses | [cxr-baremetal/key-broadcasts.md](cxr-baremetal/key-broadcasts.md) |
+| Glasses UI safe area and wireframe rules | [cxr-baremetal/ui-design-spec.md](cxr-baremetal/ui-design-spec.md) |
+| Photo / video capture on Glasses (CameraX) | [cxr-baremetal/photo-capture.md](cxr-baremetal/photo-capture.md), [cxr-baremetal/video-recording.md](cxr-baremetal/video-recording.md) |
+| IMU on Glasses | [cxr-baremetal/imu-sensors.md](cxr-baremetal/imu-sensors.md) |
 | 8-channel mic recording on Glasses | [cxr-baremetal/audio-recording.md](cxr-baremetal/audio-recording.md) |
 | Full CXR-M SDK API | [cxr-m/sdk-decompiled-reference.md](cxr-m/sdk-decompiled-reference.md) |
 | Caps data format | [cxr-s/data-structure.md](cxr-s/data-structure.md) |
@@ -528,9 +547,15 @@ Each application in `yodaos/DECOMPILED-APPS/` is decompiled using both APKtool a
 3. [release-notes.md](cxr-l/release-notes.md) -- SDK changelog
 
 **Bare-metal Android Development on Rokid Glasses**
-1. [development-guide.md](cxr-baremetal/development-guide.md) -- Reserved interactions + dev environment + side-load workflow
-2. [key-broadcasts.md](cxr-baremetal/key-broadcasts.md) -- Hardware-button system Intents and `BroadcastReceiver` pattern
-3. [audio-recording.md](cxr-baremetal/audio-recording.md) -- 8-channel mic recording (`ChannelMask = 0x6000FC`)
+1. [development-guide.md](cxr-baremetal/development-guide.md) -- Introduction + quick start (developer cable, ADB, sample build)
+2. [ui-design-spec.md](cxr-baremetal/ui-design-spec.md) -- Display, safe area, wireframe UI
+3. [sample-project.md](cxr-baremetal/sample-project.md) -- `GlassesBareDevSample` structure and pages
+4. [key-broadcasts.md](cxr-baremetal/key-broadcasts.md) -- Buttons, touchpad, wearing / folding (broadcasts + `KeyEvent`)
+5. [audio-recording.md](cxr-baremetal/audio-recording.md) -- 8-channel mic recording (`ChannelMask = 0x6000FC`)
+6. [photo-capture.md](cxr-baremetal/photo-capture.md) -- CameraX photo capture
+7. [video-recording.md](cxr-baremetal/video-recording.md) -- CameraX video recording
+8. [camera-preview-outlining.md](cxr-baremetal/camera-preview-outlining.md) -- Real-time contour preview
+9. [imu-sensors.md](cxr-baremetal/imu-sensors.md) -- IMU and sensors
 
 **YodaOS -- System**
 1. [overview.md](yodaos/docs/overview.md) -- Build info and architecture

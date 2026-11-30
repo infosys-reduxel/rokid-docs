@@ -2,6 +2,8 @@
 
 _Source: <https://custom.rokid.com/prod/rokid_web/84feb39f8ef141b0ad0326f902ab881f/pc/cn/9adcfb07939846e5945e79dfbd923f63.html> (Chinese, fetched 2026-06-20). Content version: SDK v1.0.6 (per `window.relatedVersion` in the page HTML shell). Translation produced from Firecrawl-cached markdown; static.rokidcdn.com JS assets are not reachable from this environment._
 
+> **Version applicability (checked 2026-11-30).** This page describes the **v1.0.x** integration model. The current official release is `com.rokid.cxr:client-l:1.1.2` (portal changelog dated 2026-09-08; Maven `<release>` 1.1.2). The v1.1.x line is an architectural rework — per the official changelog, the mobile side no longer connects to the glasses directly, session creation is decoupled from connection behind a five-state state machine, authorization is scope-based, and the app-management APIs (`openApp` / `closeApp` / `startApp` / `stopApp` / `uninstallApp`) are no longer provided. The official v1.1.2 quick start uses `CxrSessionManager`, `SessionConfig`, and `ISessionLifecycleCbk` rather than the `CXRLink` flow described here. This page has **not** yet been refreshed against the v1.1.2 documentation; see [release-notes.md](release-notes.md) for the official v1.1.x changelog and migration notes.
+
 ## Positioning
 
 The CXR-L SDK runs on the **mobile (companion)** side and works in conjunction with **Rokid Glasses** and the **Rokid AI app** to handle authorization, session establishment, and capabilities such as custom View scenes, on-device (glasses-side) app control, audio, photo capture, and custom commands.
