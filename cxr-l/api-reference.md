@@ -1,15 +1,18 @@
 # CXR-L SDK API Reference
 
-Base API decompiled from `com.rokid.cxr:client-l:1.0.1` AAR. v1.0.3 additions (new callbacks, `GlassInfo`, CUSTOMAPP session) are noted inline; v1.0.3 entries are reconstructed from a binary diff of the 1.0.2 and 1.0.3 AARs, cross-referenced against the official Rokid changelog published 2026-06-02. v1.0.4 entries are reconstructed from a binary diff of the 1.0.3 and 1.0.4 AARs (2026-06-25); no official Rokid changelog has been published for v1.0.4. See [release-notes.md](release-notes.md) for the full changelogs.
+Base API decompiled from `com.rokid.cxr:client-l:1.0.1` AAR. v1.0.3 additions (new callbacks, `GlassInfo`, CUSTOMAPP session) are noted inline; v1.0.3 entries are reconstructed from a binary diff of the 1.0.2 and 1.0.3 AARs, cross-referenced against the official Rokid changelog published 2026-06-02. v1.0.4 entries are reconstructed from a binary diff of the 1.0.3 and 1.0.4 AARs (2026-06-25); Rokid's official v1.0.4 changelog, published later, lists only "volume control" and "brightness control", so the signatures remain binary-diff reconstructions. See [release-notes.md](release-notes.md) for the full changelogs.
+
+> **This reference covers the v1.0.x API only.** As of 2026-12-01 the current release is `com.rokid.cxr:client-l:1.1.2` (published 2026-09-08). Per Rokid's official changelog, v1.1.x is an architecture refactor: the phone no longer connects to the glasses directly, session creation is decoupled from connection behind a five-state state machine, and the upstream documentation uses a new entry point (`CxrSessionManager`, `SessionConfig`, `ISessionLifecycleCbk`) in place of the `CXRLink` API described below. App-management APIs (`openApp` / `closeApp` / `startApp` / `stopApp` / `uninstallApp`, etc.) are no longer provided. The v1.1.x API chapters have not yet been translated into this repository; see [release-notes.md](release-notes.md) for the official v1.1.x changelog and the upstream documentation at <https://custom.rokid.com/prod/rokid_web/84feb39f8ef141b0ad0326f902ab881f/pc/cn/fa92e9303bc848e6b4a20c062f2c792b.html> (Chinese).
 
 ## Overview
 
 CXR-L is the mobile-side SDK for extending the Rokid AI app's use cases. The Rokid AI app manages the connection to Rokid Glasses; integrate the CXR-L SDK into your app to access the glasses' I/O capabilities — image, audio, display, and command channel — through the Rokid AI app via AIDL bound service.
 
 - **Maven (base decompile)**: `com.rokid.cxr:client-l:1.0.1`
-- **Maven (latest release)**: `com.rokid.cxr:client-l:1.0.4` (2026-06-18)
+- **Maven (latest release)**: `com.rokid.cxr:client-l:1.1.2` (official changelog dated 2026-09-08) — not covered by this reference; see the note above
+- **Maven (latest v1.0.x release)**: `com.rokid.cxr:client-l:1.0.4` (2026-06-18)
 - **Repository**: `https://maven.rokid.com/repository/maven-public/`
-- **minSdk (1.0.1–1.0.2)**: 28 | **minSdk (1.0.3+)**: 31 (per official docs at `developerdoc.rokid.com`)
+- **minSdk (1.0.1–1.0.2)**: 28 | **minSdk (1.0.3–1.0.4)**: 31 (per official docs at `developerdoc.rokid.com`) | **minSdk (1.1.x)**: 28 (per the official v1.1.2 SDK-import chapter, fetched 2026-12-01)
 - **targetSdk**: not declared in AAR manifest from v1.0.4 onward (was 28 in v1.0.1–1.0.3)
 - **Dependencies (1.0.3–1.0.4)**: `kotlin-stdlib:1.6.0`, `gson:2.10.1`, `cxr-service-bridge:1.0-20260522.063600-105`
 - **Companion app requirement (1.0.3+)**: Rokid AI App (domestic) ≥ 1.7.14
@@ -433,7 +436,7 @@ The SDK operates in one of two session modes set before calling `connect`. Capab
 
 ### v1.0.4 additions (Android — provisional, binary diff)
 
-> Source: binary diff of `client-l:1.0.3` and `client-l:1.0.4` AARs (2026-06-25). No official changelog published.
+> Source: binary diff of `client-l:1.0.3` and `client-l:1.0.4` AARs (2026-06-25). The official changelog (fetched 2026-12-01) lists only "added volume control" and "added brightness control".
 
 - **Session lifecycle callbacks.** New `ICXRSessionCbk` interface with four methods: `onSessionAvailable`, `onSessionStart`, `onSessionPause`, `onSessionUnavailable` — each receives a `CXRSessionReason` enum value. Register via the new 2-arg `configCXRSession(session, callback)` overload before calling `connect()`.
 - **`getCXRSessionState()` added.** Returns the current `CXRSessionState` (Available / Start / Pause / Unavailable) without needing a callback.
