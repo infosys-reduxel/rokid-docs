@@ -346,11 +346,13 @@ The **CXR-L SDK** is for building **standalone apps that replace the default Rok
 | Property | Value |
 |----------|-------|
 | **Maven Artifact (current decompile)** | `com.rokid.cxr:client-l:1.0.1` |
-| **Maven Artifact (latest)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
+| **Maven Artifact (latest 1.0.x, documented here)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
+| **Maven Artifact (latest overall)** | `com.rokid.cxr:client-l:1.1.2` (portal changelog dated 2026-09-08; new session-based API, see release notes) |
 | **Size** | 70,543 bytes (1.0.4 AAR); 65,494 bytes (1.0.3 AAR) |
 | **Min SDK** | 28 (1.0.1–1.0.2) / **31** (1.0.3+) |
 | **Target SDK** | 28 (1.0.1–1.0.3); not declared in AAR from 1.0.4 |
 | **Dependencies (1.0.3–1.0.4)** | cxr-service-bridge 1.0-20260522.063600-105, Kotlin stdlib 1.6.0, Gson 2.10.1 |
+| **Dependencies (1.1.1–1.1.2, from Maven POM)** | cxr-service-bridge 1.0-20260715.121510-107, Kotlin stdlib 1.9.0, Gson 2.10.1, kotlinx-coroutines-android 1.9.0 |
 | **Repository** | `https://maven.rokid.com/repository/maven-public/` |
 
 **Entry Point:**
@@ -361,6 +363,8 @@ class CXRLink(context: Context) : ExternalAppClient(context)
 `CXRLink` extends `ExternalAppClient`, which binds to `IMediaStreamService` via Android AIDL for media streaming and AI app integration.
 
 > [Full API reference](cxr-l/api-reference.md) · [Release notes](cxr-l/release-notes.md)
+>
+> **Note:** the entry point and API reference above describe the v1.0.x line. From v1.1.0 upstream documents a different entry point (`CxrSessionManager` / `CxrSession`) in which the phone always goes through the Rokid AI App; see the [release notes](cxr-l/release-notes.md) for the official v1.1.x changelog. The v1.1.x chapters are not yet translated here.
 
 ### SDK Communication Architecture
 
@@ -386,7 +390,7 @@ For apps that run directly on the glasses **without any CXR SDK** -- plain, side
 | **Target** | YodaOS-Sprite (Android 12, Go-edition) |
 | **Display viewport** | 480 × 640 px |
 | **Connectivity** | ADB over the dedicated developer cable (the in-box charge cable is charge-only); enable ADB via the Rokid AI mobile app |
-| **Doc version** | v0.0.1 (2026-03-01) |
+| **Doc version** | v0.0.1 (2026-03-01) translated here; upstream is at v1.0.0 (2026-06-05, restructured with sample project source — see [development-guide.md](cxr-baremetal/development-guide.md#upstream-v100-restructure)) |
 
 YodaOS-Sprite reserves some interactions that bare-metal apps **cannot** override (long-press the touchpad to enter the AI module, double-click for back, top button for photo, long-press top button for video). All other buttons and touchpad gestures are delivered as system broadcast Intents.
 
