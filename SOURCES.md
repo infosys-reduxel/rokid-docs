@@ -35,11 +35,11 @@ Reverse-engineered YodaOS content is derived from the following shipped build
 ## Upstream sources
 
 The following upstream sources are monitored for changes. Versions noted are the
-last known as of **2026-05-29**.
+last known as of **2026-12-04**.
 
 | Source | Kind | Covers | Notes |
 |---|---|---|---|
-| [ar.rokid.com](https://ar.rokid.com) | Developer portal | CXR-M/S/L, YodaOS | Top-level portal. `/sdk` iframe-wraps `developerdoc.rokid.com`. |
+| [ar.rokid.com](https://ar.rokid.com) | Developer portal | CXR-M/S/L, YodaOS | Top-level portal. As of 2026-12-04 `/sdk` resolves to the `open.rokid.com` developer homepage; the SDK landing page is `developerdoc.rokid.com/sdk`. |
 | [developerdoc.rokid.com/sdk](https://developerdoc.rokid.com/sdk?lang=zh) | Developer portal | CXR-M/S/L, baremetal | Actual SDK landing. Tabs: CXR-L / CXR-M / 眼镜端裸机开发 (baremetal), under the YodaOS-Sprite top tab. |
 | [developerdoc.rokid.com/sprite](https://developerdoc.rokid.com/sprite) | Developer portal | YodaOS-Sprite | YodaOS-Sprite open API / SDK index. |
 | [maven.rokid.com](https://maven.rokid.com/repository/maven-public/) | Maven | CXR-M/S/L | Canonical "what shipped" for SDK AAR/JAR versions. Maven leads the portal landing pages by ~1 minor. |
@@ -51,10 +51,12 @@ last known as of **2026-05-29**.
 
 | Artifact | Maven (shipped) | Portal landing |
 |---|---|---|
-| `com.rokid.cxr:client-m` | 1.2.1 | 1.1.0 |
-| `com.rokid.cxr:client-l` | 1.0.2 | 1.0.1 |
-| `com.rokid.cxr:cxr-service-bridge` | 1.0 | — |
-| 眼镜端裸机开发 (baremetal) | — | 0.0.1 (2026-03-01) |
+| `com.rokid.cxr:client-m` | 1.2.2 | 1.1.0 (2026-04-01; business-contact only) |
+| `com.rokid.cxr:client-l` | 1.1.2 | 1.1.2 (2026-09-08) |
+| `com.rokid.cxr:cxr-service-bridge` | 1.10.4 (`<release>`; see note) | — (docs pin `1.0` snapshot builds) |
+| 眼镜端裸机开发 (baremetal) | — | 1.0.0 (2026-06-05) |
+
+> **`cxr-service-bridge` note.** Maven metadata read on 2026-12-04 lists release versions `1.0` through `1.10.4`. No changelog for them was found on the portal pages read that day; the official glasses-side "SDK 导入" chapter still pins a timestamped `1.0` snapshot, and the `client-l` 1.1.1 / 1.1.2 POMs depend on `1.0-20260715.121510-107`. The 1.1–1.10.4 artifacts have not been examined for this repository.
 
 > The canonical machine-readable registry that drives upstream monitoring lives
 > at `.claude/agents/rokid-sources.md` in this repository.
