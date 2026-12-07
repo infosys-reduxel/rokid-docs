@@ -39,6 +39,8 @@ include(":app")
 Dependency Import
 CXR-S SDK Package (“com.rokid.cxr:cxr-service-bridge:1.0-20260522.063600-105”).
 
+> **Version note (upstream check 2026-12-07, not part of the upstream text).** The snapshot build pinned in upstream documentation has varied over time: the glasses-side "SDK 导入" chapter in the CXR-L v1.1.2 documentation shows `1.0-20250519.061355-45`, while the published Maven POMs for `client-l` 1.1.1 and 1.1.2 depend on `1.0-20260715.121510-107`. Maven metadata for `com.rokid.cxr:cxr-service-bridge` also lists release versions from `1.0` up to `1.11` (`<release>1.11</release>`, lastUpdated `20261203120133`), for which no changelog was found on the portal pages read that day; those releases have not been examined for this repository. The build shown on this page was pinned before this check and is left unchanged.
+
 Add the dependency in the dependencies node of the build.gradle.kts file.
 
 Note: The SDK requires setting minSdk ≥ 28.

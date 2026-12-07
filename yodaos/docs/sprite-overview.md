@@ -49,7 +49,7 @@ YodaOS-Sprite offers developers a range of toolkits. Depending on the use case, 
 
 #### CXR-L SDK (Android / iOS)
 
-The CXR-L SDK is a developer toolkit for extending the scenarios of the Rokid AI app. The Rokid AI app manages the connection to Rokid Glasses; integrate the CXR-L SDK into your own app to access the glasses' I/O capabilities — image, audio, display, and command channel — via the Rokid AI app.
+The CXR-L SDK is a mobile-side developer toolkit: integrate it into your app, and your app can use the image, audio, display, and key-interaction capabilities of Rokid Glasses through the Rokid AI App, and exchange commands with the glasses in both directions, to build applications that work together with the glasses. (Description as shown on the upstream page on 2026-12-07.)
 
 See: [CXR-L API reference](../../cxr-l/api-reference.md)
 
@@ -76,6 +76,8 @@ See: [CXR-S SDK overview](../../cxr-s/brief.md)
 ## FAQ
 
 > This FAQ was updated from the upstream `developerdoc.rokid.com/sprite` page (fetched 2026-06-08). The upstream page focuses on CXR-L and bare-metal development; the earlier CXR-M/CXR-S Q&As have been replaced by the content below. Maven `client-l` is at 1.0.4 as of 2026-06-25; the portal FAQ has not yet been updated to reflect this.
+>
+> **Upstream check 2026-12-07:** the CXR-L answers below describe the **v1.0.x** SDK (callback names such as `onCXRLConnected` / `customViewOpen` / `appStart`, `client-l:1.0.4`, `minSdk 31+`). The portal now lists CXR-L **1.1.2** (updated 2026-09-08), whose documentation states `minSdk 28` and uses a different session API; see the [CXR-L release notes](../../cxr-l/release-notes.md). The portal also lists bare-metal documentation **1.0.0** (2026-06-05). In addition, the `developerdoc.rokid.com/sprite` page as rendered on 2026-12-07 showed a shorter four-question FAQ covering only CXR-M and CXR-S (main capabilities of CXR-M; supported devices — Android only; main capabilities of CXR-S; no developer permission needed on the glasses when using only CXR-M). The eight questions below are retained from the 2026-06-08 capture and have not been re-verified against upstream.
 
 **Q: What are the main capabilities of the CXR-L SDK?**
 
@@ -113,7 +115,7 @@ For additional questions, see the [Rokid Developer Forum](https://forum.rokid.co
 
 ## Notes
 
-- **Source**: https://developerdoc.rokid.com/sprite — the canonical developer portal for YodaOS-Sprite (loaded via iframe from `https://ar.rokid.com/sprite?lang=zh`). Initially captured on 2026-05-29; device specifications table added 2026-06-03; optical display specs (FOV, brightness, resolution, optics design) added 2026-06-04; FAQ section refreshed 2026-06-08. FAQ Q4 updated 2026-06-27 to pin `client-l:1.0.4` (Maven latest as of 2026-06-25; portal FAQ still shows 1.0.3).
+- **Source**: https://developerdoc.rokid.com/sprite — the canonical developer portal for YodaOS-Sprite (loaded via iframe from `https://ar.rokid.com/sprite?lang=zh`). Initially captured on 2026-05-29; device specifications table added 2026-06-03; optical display specs (FOV, brightness, resolution, optics design) added 2026-06-04; FAQ section refreshed 2026-06-08. FAQ Q4 updated 2026-06-27 to pin `client-l:1.0.4` (Maven latest as of 2026-06-25; portal FAQ still shows 1.0.3). Re-checked 2026-12-07: the About text, the CXR-M and bare-metal toolkit descriptions, and the device specification table match upstream; the CXR-L toolkit description was updated to the wording shown upstream that day; the upstream page that day showed toolkit cards for CXR-L, CXR-M, and bare-metal development only (no separate CXR-S card — the CXR-S section above is retained from earlier captures); FAQ drift and newer SDK versions are recorded in the FAQ note above.
 - **Scope**: This document covers the **YodaOS-Sprite** tab only — the OS that runs on Rokid Glasses and Rokid AI Glasses. A separate "YodaOS-Master" tab exists on the upstream page (covering Station 2 / Station Pro / AR Lite / AR Studio) but is out of scope for this repository.
 - **Known TODO links**:
   - "View specs" button under *About YodaOS-Sprite* — destination not captured; links to a hardware-spec modal on the portal SPA.
