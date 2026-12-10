@@ -1,12 +1,91 @@
 # CXR-L SDK Release Notes
 
-_Source: https://developerdoc.rokid.com/sdk (Chinese, fetched 2026-06-11; official Rokid changelog). v1.0.4 entry sourced from binary diff of Maven AARs (2026-06-25); no official changelog has been published for this release yet._
+_Source: https://developerdoc.rokid.com/sdk (Chinese; official Rokid changelog, v1.0.1–v1.0.3 fetched 2026-06-11, v1.0.4 and v1.1.x fetched 2026-12-10) and the "Version History" (版本历史) chapter of the CXR-L v1.1.2 documentation at https://custom.rokid.com/prod/rokid_web/84feb39f8ef141b0ad0326f902ab881f/pc/cn/fa92e9303bc848e6b4a20c062f2c792b.html?documentId=2b189da5908f4e48b2d1b749a38888a5 (Chinese, fetched 2026-12-10). The detailed v1.0.4 API tables are sourced from a binary diff of Maven AARs (2026-06-25)._
 
 The CXR-L SDK (Android/iOS) is a developer toolkit for extending the scenarios of the Rokid AI app. The Rokid AI app establishes the connection to Rokid Glasses; developers integrate the CXR-L SDK into their own apps to access the Glasses' I/O capabilities — image, audio, display, and command channels — through the Rokid AI app.
 
+> **The v1.1.x line is an architectural rewrite.** The other CXR-L pages in this repository ([intro.md](intro.md), [api-reference.md](api-reference.md)) still describe the v1.0.x API (`CXRLink`) and have not yet been refreshed against the v1.1.2 documentation.
+
+## Current versions
+
+The Android and iOS release lines are versioned independently and are **not aligned** — Android `1.1.2` and iOS `1.1.1.1` are each the latest of their own line.
+
+| Platform | Dependency | Current version | Upstream doc baseline |
+|----------|------------|-----------------|-----------------------|
+| Android | `com.rokid.cxr:client-l` | `1.1.2` (recommended) | `1.1.0` |
+| iOS | `RGCxrClient` (CocoaPods; requires the Rokid private specs source) | `1.1.1.1` | `1.1.1.1` |
+
+```kotlin
+implementation("com.rokid.cxr:client-l:1.1.2")
+```
+
+```ruby
+pod 'RGCxrClient', '1.1.1.1'
+```
+
+Environment requirements stated by the v1.1.2 documentation: Android `minSdk 28`, `targetSdk 34` (the sample's configuration), Kotlin 1.9+, AGP 8.2+, Java 17. Rokid AI App compatibility should be taken from the return value of `checkRokidAppCompatibility` rather than hard-coded (the SDK's current check threshold is 1.11.0).
+
+The `client-l:1.1.2` POM on Maven (fetched 2026-12-10) declares these dependencies: `cxr-service-bridge:1.0-20260715.121510-107`, `kotlin-stdlib:1.9.0`, `gson:2.10.1`, `kotlinx-coroutines-android:1.9.0`.
+
+## v1.1.2 — portal updated 2026-09-08
+
+> Source: official Rokid changelog at `https://developerdoc.rokid.com/sdk` (CXR-L card) and the v1.1.2 documentation's Version History chapter, both fetched 2026-12-10. The portal changelog entry for V1.1.2 summarizes the whole v1.1.x line; the per-version breakdown below follows the Version History chapter.
+
+- Fixes a `LINK_TIMEOUT` (connection timeout) that could occur the first time a session was created with the `CUSTOM_VIEW` scene.
+- Projects on `1.1.0` / `1.1.1` are advised to upgrade to `1.1.2`. As a temporary workaround without upgrading, complete one connection with the `CUSTOM_APP` scene first and then switch to `CUSTOM_VIEW`.
+- The sample project was restructured as **CxrlSample** (MVVM, single Activity) and is available as an OSS download; iOS upgraded to `RGCxrClient` 1.1.1.1.
+
+## v1.1.1
+
+Changes relative to 1.1.0:
+
+- The `CUSTOM_APP` scene configuration gains a `glassesApkPath` field (path of the APK on the phone); the glasses-side APK is installed automatically on connect.
+- `CUSTOM_VIEW` icon delivery now goes through the `viewData` data chain; the old icon API is removed.
+- The default AI intercept mode changes from "background mode" to "foreground mode".
+
+## v1.1.0
+
+Changes relative to v1.0.4. The Version History chapter gives the release date as 2026-06-25 (note that the portal changelog assigns the same date to V1.0.4).
+
+**Changes to the mental model:**
+
+1. **Direct glasses connection removed.** The "app connects directly to the glasses" path is no longer used; everything is relayed through the Rokid AI App (authorize → establish link → call capabilities).
+2. **Simplified session creation.** Session creation is decoupled from connection (create first, connect afterwards).
+3. **Narrower authorization.** Authorization is now scope-based (`GlassPermission`); blanket authorization is removed.
+4. **Sample project restructured.** Capability pages talk to the SDK session directly instead of going through a relay layer; session instances are created and released with the page lifecycle.
+5. **Explicit capability gating.** The differences in capability support between `CUSTOM_VIEW` and `CUSTOM_APP` are spelled out in each chapter.
+
+**Platform details** (per the upstream table, the same on Android and iOS):
+
+| Area | Change |
+|------|--------|
+| State machine | Five states: Idle / Starting / Started / Paused / Terminating |
+| Authorization | `authenticate(scopes:completion:)` scope-based authorization |
+| `CUSTOM_VIEW` | `viewData` JSON data chain + icon delivery |
+| `CUSTOM_APP` | Automatic installation of the glasses-side APK (`glassesApkPath`) |
+| Audio | Single PCM stream, 16 kHz / mono / 16-bit |
+| Photo | Returned WebP-encoded |
+| Keys | Reported through the glasses-side CXR-S (`rk_custom_key`) |
+
+**Migration notes (v1.0.x → v1.1.0):**
+
+- The phone no longer connects to the glasses directly: install and authorize the Rokid AI App first; the app then relays through the SDK.
+- The `authenticated(token:)` case of `authStatePublisher` carries the token and `expiresAt` — handle expiry accordingly.
+- App-management APIs (`openApp` / `closeApp` / `startApp` / `stopApp` / `uninstallApp`, etc.) are no longer provided; use "`glassesApkPath` preset + automatic installation on connect" instead.
+- Photo output changes from JPEG to WebP; reading and display code must decode WebP.
+
+**Known implementation flaws (confirmed upstream):**
+
+- Audio capture is always PCM 16 kHz / mono / 16-bit (verified on a real device); the sample-rate parameter does not change the actual format.
+- Photos are WebP-encoded (verified on a real device); the file-name suffix may not match the encoding, so trust the decoded result.
+- With Rokid AI App v1.9.0 the connection state shown may falsely report "connected"; rely on the SDK state callbacks.
+- For `LINK_LOST` recovery, the "re-authorize" path is the uniformly recommended, most robust option.
+
 ## v1.0.4 — published 2026-06-18
 
-> **Provisional — not an official Rokid changelog.** Reconstructed from a binary diff of `client-l:1.0.3` and `client-l:1.0.4` AARs (downloaded 2026-06-25 from `https://maven.rokid.com/repository/maven-public/com/rokid/cxr/client-l/`). Rokid has not published a portal changelog for this release as of 2026-06-25. AAR size: 70,543 bytes vs 65,494 bytes for v1.0.3 (+7.7 %).
+> **Official changelog** (`https://developerdoc.rokid.com/sdk`, fetched 2026-12-10; dated 2026-06-25 upstream): 1. Added volume control. 2. Added brightness control. The v1.1.2 documentation's Version History chapter additionally notes that the glasses-side sample project `CXRSWithCXRLSample` first shipped with the docs in v1.0.4.
+>
+> The detailed breakdown below is **not** from the official changelog. It was reconstructed from a binary diff of `client-l:1.0.3` and `client-l:1.0.4` AARs (downloaded 2026-06-25 from `https://maven.rokid.com/repository/maven-public/com/rokid/cxr/client-l/`), before Rokid had published a changelog for this release. AAR size: 70,543 bytes vs 65,494 bytes for v1.0.3 (+7.7 %).
 
 **Theme: structured session lifecycle callbacks and direct device controls.**
 
