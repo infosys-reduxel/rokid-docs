@@ -26,9 +26,16 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: developer-portal
   covers: cxr-m, cxr-s, cxr-l, yodaos
   monitor_id:
-  last_checked: 2026-09-14
+  last_checked: 2026-12-15
   last_known_version: (no CXR doc content hosted here anymore; see notes)
   notes: |
+    RE-VERIFIED 2026-12-15 (this run -- `firecrawl scrape --only-main-content
+    --max-age 0 --wait-for 4000` of root): renders the open.rokid.com-style
+    developer homepage (Products: Rokid Glasses -> aiui-global.rokid.com,
+    Rokid AR -> open.rokid.com/master [out of scope, not followed], Rokid
+    Glass3 -> x-docs.rokid.com/docs/en/ [unregistered, not followed]). No
+    CXR-M/S/L doc content hosted here. No action. Evidence:
+    .firecrawl/ar-20261215.md.
     RE-VERIFIED 2026-09-14 (this run -- fresh live `firecrawl map` of root,
     limit 20, no cache): unchanged -- still only a Rokid Store OTT/game-app
     marketplace detail page (appId=...), no CXR-M/S/L content. Consistent
@@ -105,8 +112,23 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: developer-portal
   covers: cxr-m, cxr-s, cxr-l, yodaos
   monitor_id:
-  last_checked: 2026-09-27
+  last_checked: 2026-12-15
   last_known_version: |
+    RE-VERIFIED 2026-12-15 (this run -- `firecrawl scrape --only-main-content
+    --max-age 0 --actions-file` with a 5 s wait plus the changelog-toggle JS
+    click): badges UNCHANGED from 2026-09-27 -- CXR-L 公开 1.1.2 (更新于
+    2026.09.08), CXR-M 商务合作 1.1.0 (更新于 2026.04.01), 眼镜端裸机开发 公开
+    1.0.0 (更新于 2026.06.05). Expanded changelog panels: CXR-L top entry
+    still V1.1.2, bare-metal top entry still V1.0.0; the CXR-M panel DID
+    render this time (V1.1.0 / V1.0.9 / V1.0.4 / V1.0.1) -- top entry V1.1.0
+    matches the badge, not compared line-by-line against cxr-m/release-notes.md
+    this run. Still no card or changelog for cxr-service-bridge. /sprite
+    re-scraped the same way (--wait-for 5000): same 4 CXR-M/CXR-S FAQ items
+    and same hardware spec table values as local yodaos/docs/sprite-overview.md
+    (spot-checked: dimensions, battery, camera, brightness, IPX4, BT 5.3).
+    YodaOS-Master tab present on /sdk -- skipped (out of scope). No action.
+    Evidence: .firecrawl/developerdoc-sdk-20261215.md,
+    .firecrawl/developerdoc-sprite-20261215.md.
     RE-VERIFIED 2026-09-27 (this run): "SDK 选型速览" badges UNCHANGED from 2026-09-14 --
     CXR-L 公开 1.1.2 (更新于 2026.09.08), CXR-M 商务合作 1.1.0 (更新于 2026.04.01),
     眼镜端裸机开发 公开 1.0.0 (更新于 2026.06.05). NEW TECHNIQUE this cycle: the
@@ -454,8 +476,21 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: release-notes
   covers: cxr-m, cxr-s, cxr-l
   monitor_id:
-  last_checked: 2026-09-27
+  last_checked: 2026-12-15
   notes: |
+    RE-VERIFIED 2026-12-15 (this run -- `firecrawl scrape --max-age 0
+    --wait-for` of both known in-scope article pages): CXR-L intro
+    (84feb39f.../3b63d21420e645e3affca478b39e4a13.html) still badge "版本1.0.4",
+    still has the 设备控制 capability rows and the v1.0.4 sample-project block
+    -- consistent with cxr-l/intro.md. Bare-metal intro
+    (ff28c865.../a38e99d9ab364a13abd506f6cfed2856.html) still badge "版本1.0.0",
+    same sections (定位 / 运行环境 / 系统与约束 / 设备能力概览 / 建议阅读顺序 /
+    文档索引 / 示例工程) -- consistent with cxr-baremetal/development-guide.md.
+    No drift found. Root path and the standing no-local-doc bare-metal
+    sub-pages (Sample 工程与页面说明, 眼镜 UI 设计规范, 拍照, 录像, IMU与传感器)
+    were NOT re-attempted this run; they remain carried-forward candidates,
+    not verified today. Evidence: .firecrawl/custom-cxrl-20261215.md,
+    .firecrawl/custom-baremetal-20261215.md.
     RE-VERIFIED 2026-09-27 (this run -- narrow curl HTTP-status checks only, not a full
     re-scrape): both known in-scope workspace article paths still return HTTP 200 --
     84feb39f8ef141b0ad0326f902ab881f/pc/cn/3b63d21420e645e3affca478b39e4a13.html (CXR-L)
@@ -836,8 +871,13 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: developer-portal
   covers: yodaos, hardware
   monitor_id:
-  last_checked: 2026-09-14
+  last_checked: 2026-12-15
   notes: |
+    RE-VERIFIED 2026-12-15 (this run -- `firecrawl scrape --only-main-content
+    --max-age 0 --wait-for 4000` of root): renders the same developer
+    homepage as ar.rokid.com (same Products / Operating Systems blocks). No
+    in-scope Sprite/CXR doc content. No action. Evidence:
+    .firecrawl/developer-20261215.md.
     RE-VERIFIED 2026-09-14 (this run -- cache-bypassed --max-age 0 scrape of
     root, --only-main-content, --wait-for 3000): still renders the identical
     "AIUI: The Next Frontier" homepage with the same Products/SDK layout --
@@ -942,8 +982,28 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: sdk-maven
   covers: cxr-m, cxr-s, cxr-l
   monitor_id:
-  last_checked: 2026-09-27
+  last_checked: 2026-12-15
   last_known_version: |
+    RE-VERIFIED 2026-12-15 (this run -- direct curl of maven-metadata.xml for
+    all 3 artifacts, HTTP 200 each, plus browse listings): client-l: release
+    STILL 1.1.2, latest 1.2.X-SNAPSHOT, lastUpdated 20260910022017 ->
+    20261105064636; the 1.1.2 files' browse-listing dates are unchanged
+    (.aar Aug 29 2026, 171,307 bytes) -- no new tagged release, no action.
+    client-m: release/latest STILL 1.2.2, lastUpdated 20260902061433 ->
+    20261125030915; the 1.2.2 files' dates are unchanged (.aar Jun 09 2026,
+    1,225,276 bytes) -- no new tagged release, no action. cxr-service-bridge:
+    **release/latest moved 1.4 -> 1.13, lastUpdated 20260922073949 ->
+    20261214070021.** New versions since the 09-27 baseline: 1.5, 1.6 (+
+    1.6-SNAPSHOT), 1.7, 1.7.1, 1.7.2, 1.7.3, 1.8, 1.9, 1.10, 1.10.1-1.10.9,
+    1.11, 1.12, 1.13. Local docs pinned 1.4 -> P1. Actioned this cycle: all
+    22 .aar/.pom pairs downloaded and javap-diffed; results in
+    cxr-s/release-notes.md (v1.5-v1.13 section), with the v1.6 binary
+    sendMessage signature change noted in cxr-s/message-sending.md and pins
+    bumped in cxr-s/sdk-import.md and README.md. 1.10.9 is in
+    maven-metadata.xml and downloads, but was absent from the browse listing
+    on this date. Evidence: .firecrawl/maven-client-l-20261215.xml,
+    .firecrawl/maven-client-m-20261215.xml,
+    .firecrawl/maven-cxr-service-bridge-20261215.xml.
     RE-VERIFIED 2026-09-27 (this run -- direct curl of maven-metadata.xml for all 3
     artifacts, plus the client-l/client-m .pom files): NO CHANGE since 2026-09-26.
     client-l: release/latest still 1.1.2, lastUpdated still 20260910022017 -- the
@@ -1216,8 +1276,12 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: github
   covers: cxr-m, cxr-s, cxr-l, yodaos, hardware
   monitor_id:
-  last_checked: 2026-09-27
+  last_checked: 2026-12-15
   notes: |
+    RE-VERIFIED 2026-12-15 (this run -- `firecrawl scrape` of the org
+    repositories page, sorted by last push): still exactly 2 public repos,
+    glass2-docs and UXR-docs, both out of scope. No action. Evidence:
+    .firecrawl/gh-rokidglass-20261215.md.
     RE-VERIFIED 2026-09-27 (this run -- fresh live map, limit 50): still exactly 2 public
     repos, UXR-docs and glass2-docs, both out of scope. No new repos, no change.
     RE-VERIFIED 2026-09-14 (this run -- fresh live map, limit 50, no cache):
@@ -1270,8 +1334,19 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: github
   covers: yodaos, hardware
   monitor_id:
-  last_checked: 2026-09-14
+  last_checked: 2026-12-15
   notes: |
+    RE-VERIFIED 2026-12-15 (this run -- `firecrawl scrape` of the org
+    repositories page, sorted by last push; first page only, page header
+    reads "73 repositories"): most recently pushed repo is
+    armazpro-module-sdk-sample ("Updated Aug 14, 2026") -- a name not
+    recorded in earlier notes here. It was NOT opened or inspected this run;
+    nothing in its name indicates Sprite/CXR content, and no action item was
+    raised from it. Remaining first-page repos are the known legacy set
+    (docs, mapi-demo-outer, glass-docs, NextForum, RokidVoiceAISDK,
+    RokidVoiceAIDemo, UXR-docs [out of scope], mobile-sdk-android-docs,
+    mingutils, ...). No in-scope action. Evidence:
+    .firecrawl/gh-rokid-20261215.md.
     RE-VERIFIED 2026-09-14 (this run -- fresh live map, limit 50, no cache):
     same long-standing legacy voice/speech/skill-platform/pre-Sprite-Glass
     repo set as every prior cycle (NextForum, mingutils, RokidMobileSDK*Demo,
@@ -1363,8 +1438,11 @@ At the start of this run, `.claude/agents/rokid-sources.md` already had an UNCOM
   kind: github
   covers: cxr-m, cxr-s, cxr-l
   monitor_id:
-  last_checked: 2026-09-27
+  last_checked: 2026-12-15
   notes: |
+    RE-VERIFIED 2026-12-15 (this run -- `firecrawl scrape` of the org
+    repositories page): only BroadcastServiceDemo listed. No in-scope
+    content, no action. Evidence: .firecrawl/gh-rokid-ar-20261215.md.
     RE-VERIFIED 2026-09-27 (this run -- fresh live map, limit 50): 1 URL returned
     (BroadcastServiceDemo/gradlew blob) -- same 2 long-inactive repos as always,
     no actionable content, no change.
