@@ -110,7 +110,7 @@ rokid-docs/
 │   ├── message-sending.md          # Sending messages to mobile
 │   ├── data-structure.md           # Caps serialization format
 │   ├── design-spec.md              # UI design specs
-│   └── release-notes.md            # SDK changelog (v1.0 -> v1.4, provisional)
+│   └── release-notes.md            # SDK changelog (v1.0 -> v1.13, provisional)
 │
 ├── cxr-l/                          # CXR-L SDK documentation (Standalone)
 │   ├── api-reference.md            # Complete API reference
@@ -318,8 +318,8 @@ The **CXR-S SDK** is the on-device development toolkit running on YodaOS-Sprite,
 
 | Property | Value |
 |----------|-------|
-| **Maven Artifact** | `com.rokid.cxr:cxr-service-bridge:1.4` (Maven `release`, `lastUpdated` 2026-09-22; jumped from `1.0` with no official changelog — see [cxr-s/release-notes.md](cxr-s/release-notes.md) for a provisional binary-diff reconstruction of 1.0 → 1.4) |
-| **Classes** | 27 classes as of v1.4 (16 in the previously-documented v1.0 baseline), 6 decompiled files (LFS pointer stubs, not fetched in this environment) |
+| **Maven Artifact** | `com.rokid.cxr:cxr-service-bridge:1.13` (Maven `release`, `lastUpdated` 2026-12-14; was `1.4` on 2026-09-26 and `1.0` before that, with no official changelog — see [cxr-s/release-notes.md](cxr-s/release-notes.md) for a provisional binary-diff reconstruction of 1.0 → 1.13) |
+| **Classes** | 27 classes in v1.1 through v1.13 (16 in the previously-documented v1.0 baseline), 6 decompiled files (LFS pointer stubs, not fetched in this environment) |
 
 **Capabilities:**
 - **Connection Monitoring** -- Real-time Android/iOS connection/disconnection status
@@ -340,7 +340,7 @@ The **CXR-S SDK** is the on-device development toolkit running on YodaOS-Sprite,
 | [message-sending.md](cxr-s/message-sending.md) | Sending messages |
 | [data-structure.md](cxr-s/data-structure.md) | Caps serialization format |
 | [design-spec.md](cxr-s/design-spec.md) | UI design specs (480 × 640 px viewport, Android Go constraints) |
-| [release-notes.md](cxr-s/release-notes.md) | SDK changelog (v1.0 → v1.4, provisional binary-diff reconstruction — no official changelog exists for this artifact) |
+| [release-notes.md](cxr-s/release-notes.md) | SDK changelog (v1.0 → v1.13, provisional binary-diff reconstruction — no official changelog exists for this artifact) |
 
 ### CXR-L SDK (Standalone)
 
