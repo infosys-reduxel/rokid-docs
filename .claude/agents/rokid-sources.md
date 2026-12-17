@@ -33,9 +33,15 @@ Scout reads this file to know which upstream documentation sources to monitor. L
   kind: developer-portal
   covers: cxr-m, cxr-s, cxr-l, yodaos
   monitor_id:
-  last_checked: 2026-06-30
-  last_known_version: CXR-L 1.0.3 (2026-06-02), CXR-M 1.1.0 (portal lags Maven 1.2.2), 眼镜端裸机开发 0.0.1 (2026-03-01)
+  last_checked: 2026-12-17
+  last_known_version: CXR-L 1.1.2 (2026-09-08), CXR-M 1.1.0 (2026-04-01; portal lags Maven 1.2.2), 眼镜端裸机开发 1.0.0 (2026-06-05)
   notes: |
+    2026-12-17: /sdk scraped live (collapsed changelogs expanded via Firecrawl actions). CXR-L card
+    now 1.1.2 with changelog entries V1.1.2 (2026.09.08) and V1.0.4 (2026.06.25); bare-metal card now
+    1.0.0 (2026.06.05); CXR-M unchanged at 1.1.0 and marked business-contact only. The three
+    "查看文档" buttons open t.rokid.com short links: rwwiot2x (CXR-L), enfmqud (CXR-M),
+    fwgr4uj5 (bare-metal), which redirect to custom.rokid.com. /sprite scraped; not diffed in detail.
+    Earlier notes follow.
     SDK landing page scraped 2026-06-28. /sdk still shows CXR-L 1.0.3 changelog; /sprite
     FAQ content matches local sprite-overview.md exactly — no drift detected. Map returns
     4 URLs: /sdk, /sprite, /sitemap.xml, root. YodaOS-Master tab skipped (out of scope).
@@ -45,8 +51,16 @@ Scout reads this file to know which upstream documentation sources to monitor. L
   kind: release-notes
   covers: cxr-m, cxr-s, cxr-l
   monitor_id:
-  last_checked: 2026-06-30
+  last_checked: 2026-12-17
   notes: |
+    REACHABLE again as of 2026-12-17 (HTTP 200 via the portal's t.rokid.com short links):
+    - CXR-L v1.1.2: 84feb39f8ef141b0ad0326f902ab881f/pc/cn/fa92e9303bc848e6b4a20c062f2c792b.html
+    - CXR-M v1.1.0: 57e35cd3ae294d16b1b8fc8dcbb1b7c7/pc/cn/0ae2153f5e32433e9f7ce43a6b5c922a.html
+    - 眼镜端裸机开发 v1.0.0: NEW workspace ff28c865a9634876be98cbc293588460/pc/cn/index.html
+    Only the three landing pages were read; sub-chapters (CXR-L: quick start, flow and state
+    machine, glossary, feature development, version history; bare-metal: quick start, sample,
+    UI design spec, feature development) were NOT scraped and are not yet reflected locally.
+    Historical note from 2026-06-28 follows.
     BROKEN as of 2026-06-28. Both previously valid workspace hashes return OSS NoSuchKey:
     - 57e35cd3ae294d16b1b8fc8dcbb1b7c7 (CXR-M / CXR-S / 眼镜端裸机开发): NoSuchKey 6A408F766EB57F3436AE9E82
     - 84feb39f8ef141b0ad0326f902ab881f (CXR-L): NoSuchKey 6A408F1CC38F5534389093AE
@@ -65,12 +79,15 @@ Scout reads this file to know which upstream documentation sources to monitor. L
   kind: sdk-maven
   covers: cxr-m, cxr-s, cxr-l
   monitor_id:
-  last_checked: 2026-06-30
+  last_checked: 2026-12-17
   last_known_version: |
-    client-l 1.0.4 (release; metadata lastUpdated 20260625070819 — new release 1.0.4 found 2026-06-28; portal still shows 1.0.3, official changelog not yet published)
-    client-m 1.2.2 (release; metadata lastUpdated 20260608030211 — unchanged)
-    cxr-service-bridge 1.0 (release; metadata lastUpdated 20260522063622 — unchanged)
+    client-l 1.1.2 (release; latest 1.2.X-SNAPSHOT; metadata lastUpdated 20261105064636; 1.1.0 and 1.1.1 also listed; portal changelog covers 1.1.2 only)
+    client-m 1.2.2 (release; metadata lastUpdated 20261125030915 — release unchanged)
+    cxr-service-bridge 1.13 (release; metadata lastUpdated 20261214070021; versions 1.1 through 1.13 now listed)
   notes: |
+    2026-12-17: all three maven-metadata.xml files and client-l-1.1.2.pom read live. client-l 1.1.2
+    depends on cxr-service-bridge:1.0-20260715.121510-107, kotlin-stdlib 1.9.0, gson 2.10.1,
+    kotlinx-coroutines-android 1.9.0. Earlier notes follow.
     Public Maven for CXR SDK JARs/AARs. Direct browse path is
     https://maven.rokid.com/service/rest/repository/browse/maven-public/com/rokid/cxr/
     (the /repository/ path returns "not browseable" page; use /service/rest/repository/browse/).
