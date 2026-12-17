@@ -1,12 +1,61 @@
 # CXR-L SDK Release Notes
 
-_Source: https://developerdoc.rokid.com/sdk (Chinese, fetched 2026-06-11; official Rokid changelog). v1.0.4 entry sourced from binary diff of Maven AARs (2026-06-25); no official changelog has been published for this release yet._
+_Source: https://developerdoc.rokid.com/sdk (Chinese; official Rokid changelog, CXR-L card, re-fetched 2026-12-17). The v1.1.2, v1.0.4 (official part), v1.0.3, v1.0.2 and v1.0.1 entries follow that changelog. The detailed v1.0.4 API listing is still sourced from a binary diff of the Maven AARs (2026-06-25)._
 
 The CXR-L SDK (Android/iOS) is a developer toolkit for extending the scenarios of the Rokid AI app. The Rokid AI app establishes the connection to Rokid Glasses; developers integrate the CXR-L SDK into their own apps to access the Glasses' I/O capabilities — image, audio, display, and command channels — through the Rokid AI app.
 
-## v1.0.4 — published 2026-06-18
+## v1.1.2 — portal changelog dated 2026-09-08
 
-> **Provisional — not an official Rokid changelog.** Reconstructed from a binary diff of `client-l:1.0.3` and `client-l:1.0.4` AARs (downloaded 2026-06-25 from `https://maven.rokid.com/repository/maven-public/com/rokid/cxr/client-l/`). Rokid has not published a portal changelog for this release as of 2026-06-25. AAR size: 70,543 bytes vs 65,494 bytes for v1.0.3 (+7.7 %).
+> Source: official Rokid changelog at `https://developerdoc.rokid.com/sdk` (CXR-L card, fetched 2026-12-17), plus the v1.1.2 documentation landing page at `https://custom.rokid.com/prod/rokid_web/84feb39f8ef141b0ad0326f902ab881f/pc/cn/fa92e9303bc848e6b4a20c062f2c792b.html` and the `client-l-1.1.2.pom` on Rokid Maven (both fetched 2026-12-17). Summarized, not a verbatim translation.
+
+**Theme: architecture rewrite — a new session-manager API replaces the 1.0.x `CXRLink` flow.** The rest of this repository's CXR-L material ([intro.md](intro.md), [api-reference.md](api-reference.md)) still documents the 1.0.x API and has **not** yet been refreshed for 1.1.x.
+
+**Official changelog (summary):**
+
+| # | Change |
+|---|--------|
+| 1 | Android `client-l` moves to 1.1.2. Fixes a link timeout (`LINK_TIMEOUT`) on the first `CUSTOM_VIEW` session connection. |
+| 2 | Architecture refactor: the phone app no longer talks to the glasses directly; everything is relayed through the Rokid AI App (authorize → establish link → call capabilities). |
+| 3 | Session creation is decoupled from connection. A five-state machine is introduced: Idle / Starting / Started / Paused / Terminating. |
+| 4 | Authorization becomes scope-based (`GlassPermission`); the "grant everything" authorization is removed. |
+| 5 | `CUSTOM_APP` sessions gain a `glassesApkPath` setting — the glasses-side APK is installed automatically on connect. The default AI intercept mode changes to the foreground mode. |
+| 6 | Audio is unified to PCM 16 kHz / mono / 16-bit; photos are unified to WebP encoding. |
+| 7 | The sample project is rebuilt as `CxrlSample` (MVVM, single Activity) and offered as an OSS download; iOS moves to `RGCxrClient` 1.1.1.1. |
+
+**API surface named by the official 1.1.2 docs** (names only — signatures have not been verified against the AAR; see the upstream docs before relying on them):
+
+| Area | Identifiers |
+|------|-------------|
+| Entry point | `CxrSessionManager.getInstance(context)` (singleton), `requestAuthorization`, `create(config)`, `checkRokidAppCompatibility` |
+| Session config | `SessionConfig` with `sessionType` (`SessionType.CUSTOM_VIEW` / `CUSTOM_APP`), `aiInterceptMode` (e.g. `AiInterceptMode.ALLOW_WITH_PAUSE`), `timeouts` (`SessionTimeouts`), `viewData`; for `CUSTOM_APP`: `glassesPackageName`, `glassesActivityName`, `glassesApkPath` |
+| Session | `connect(token)`, `close()`, `addLifecycleCallback(ISessionLifecycleCbk)` |
+| Lifecycle callback | `ISessionLifecycleCbk`: `onSessionStarted`, `onSessionPaused(PausedReason)`, `onSessionResumed`, `onSessionTerminating(TerminatingReason, gracePeriodMs)`, `onSessionClosed(CloseReason)` |
+| Capabilities | `startAudioStream` / `stopAudioStream` (`IAudioCallback.onAudioReceived`), `takePhoto(width, height, quality)` (`IImageCallback.onImageReceived`, WebP), `setGlassBrightness` / `setGlassVolume` (0–100), `queryGlassesInfo`, `customViewUpdate(updateJson)`, `sendCustomCmd(cmd, payload, stream)` (`CUSTOM_APP` only) |
+
+**Behavioral notes from the official docs:**
+
+- Capability APIs may only be called in the **Started** state. A successful `connect(token)` does not mean the session is usable — wait for `onSessionStarted`.
+- There is no separate error state; failures are reported as enum reasons on the pause / terminate / close callbacks.
+- Brightness and volume control are available as soon as the session is Started; audio and photo additionally need the glasses-side scene to be built; custom commands need a `CUSTOM_APP` session with the glasses app open, and are not available under `CUSTOM_VIEW`.
+- Rokid AI App compatibility should be taken from `checkRokidAppCompatibility` rather than hard-coded. The docs state the SDK's current check threshold is AI App 1.11.0 (and note that an internal display string still reading 1.9.0 is a known flaw).
+
+**Build requirements (official 1.1.2 docs):** Android `minSdk 28`, `targetSdk 34`, Kotlin 1.9+, AGP 8.2+, Java 17.
+
+**Dependencies (`client-l-1.1.2.pom`):** `cxr-service-bridge:1.0-20260715.121510-107`, `kotlin-stdlib:1.9.0`, `gson:2.10.1`, `kotlinx-coroutines-android:1.9.0`.
+
+**Samples (official 1.1.2 docs):** Android `CxrlSample`, iOS `CXRClientDemo` (CocoaPods / `RGCxr` source module), glasses-side `CXRSWithCXRLSample` (CXR-S, used with `CUSTOM_APP` + custom commands).
+
+**iOS:** `pod 'RGCxrClient', '1.1.1.1'`. The docs describe the same gating as Android (capabilities only after the session is built) and a four-state view (available / started / paused / unavailable); `CxrClient.makeLink(appDisplayName:)` is a class method.
+
+### v1.1.0 and v1.1.1 — Maven only
+
+`client-l:1.1.0` and `client-l:1.1.1` are listed in `maven-metadata.xml` on Rokid Maven (checked 2026-12-17; `<release>` is 1.1.2) but have no entry in the official portal changelog, which goes straight from v1.0.4 to v1.1.2. Their contents have not been analyzed here.
+
+## v1.0.4 — Maven 2026-06-18; portal changelog dated 2026-06-25
+
+> **Official changelog (fetched 2026-12-17):** Rokid has since published a v1.0.4 entry on `https://developerdoc.rokid.com/sdk`. It lists two items only: **volume control added** and **brightness control added**. This matches the `setGlassVolume` / `setGlassBrightness` additions found in the binary diff below.
+>
+> **Everything else in this section is provisional — reconstructed, not official.** Reconstructed from a binary diff of `client-l:1.0.3` and `client-l:1.0.4` AARs (downloaded 2026-06-25 from `https://maven.rokid.com/repository/maven-public/com/rokid/cxr/client-l/`). At the time of the diff Rokid had not yet published a portal changelog for this release. AAR size: 70,543 bytes vs 65,494 bytes for v1.0.3 (+7.7 %).
 
 **Theme: structured session lifecycle callbacks and direct device controls.**
 

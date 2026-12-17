@@ -2,6 +2,8 @@
 
 _Source: <https://custom.rokid.com/prod/rokid_web/84feb39f8ef141b0ad0326f902ab881f/pc/cn/9adcfb07939846e5945e79dfbd923f63.html> (Chinese, fetched 2026-06-20). Content version: SDK v1.0.6 (per `window.relatedVersion` in the page HTML shell). Translation produced from Firecrawl-cached markdown; static.rokidcdn.com JS assets are not reachable from this environment._
 
+> **Superseded upstream.** Rokid has republished this introduction for SDK **v1.1.2** (<https://custom.rokid.com/prod/rokid_web/84feb39f8ef141b0ad0326f902ab881f/pc/cn/fa92e9303bc848e6b4a20c062f2c792b.html>, checked 2026-12-17). The 1.1.x SDK replaces the `CXRLink` flow described below with `CxrSessionManager` and a five-state session model, and photos are now delivered as WebP rather than JPEG. This page still describes the 1.0.x flow; see the [v1.1.2 release notes](release-notes.md#v112--portal-changelog-dated-2026-09-08) for a summary of what changed.
+
 ## Positioning
 
 The CXR-L SDK runs on the **mobile (companion)** side and works in conjunction with **Rokid Glasses** and the **Rokid AI app** to handle authorization, session establishment, and capabilities such as custom View scenes, on-device (glasses-side) app control, audio, photo capture, and custom commands.

@@ -1,13 +1,16 @@
 # CXR-L SDK API Reference
 
-Base API decompiled from `com.rokid.cxr:client-l:1.0.1` AAR. v1.0.3 additions (new callbacks, `GlassInfo`, CUSTOMAPP session) are noted inline; v1.0.3 entries are reconstructed from a binary diff of the 1.0.2 and 1.0.3 AARs, cross-referenced against the official Rokid changelog published 2026-06-02. v1.0.4 entries are reconstructed from a binary diff of the 1.0.3 and 1.0.4 AARs (2026-06-25); no official Rokid changelog has been published for v1.0.4. See [release-notes.md](release-notes.md) for the full changelogs.
+Base API decompiled from `com.rokid.cxr:client-l:1.0.1` AAR. v1.0.3 additions (new callbacks, `GlassInfo`, CUSTOMAPP session) are noted inline; v1.0.3 entries are reconstructed from a binary diff of the 1.0.2 and 1.0.3 AARs, cross-referenced against the official Rokid changelog published 2026-06-02. v1.0.4 entries are reconstructed from a binary diff of the 1.0.3 and 1.0.4 AARs (2026-06-25); the official v1.0.4 changelog published later (volume control, brightness control) is consistent with them. See [release-notes.md](release-notes.md) for the full changelogs.
+
+> **This reference covers the 1.0.x API (`CXRLink`) only.** `client-l` 1.1.x (latest release 1.1.2, portal changelog dated 2026-09-08) is an architecture rewrite: the entry point is now `CxrSessionManager`, sessions are created from a `SessionConfig` and connected separately, and lifecycle is reported through `ISessionLifecycleCbk` over a five-state machine. The 1.1.x API has not been decompiled or documented here yet — see the [v1.1.2 release notes](release-notes.md#v112--portal-changelog-dated-2026-09-08) for the identifiers the official docs name, and the upstream docs for details.
 
 ## Overview
 
 CXR-L is the mobile-side SDK for extending the Rokid AI app's use cases. The Rokid AI app manages the connection to Rokid Glasses; integrate the CXR-L SDK into your app to access the glasses' I/O capabilities — image, audio, display, and command channel — through the Rokid AI app via AIDL bound service.
 
 - **Maven (base decompile)**: `com.rokid.cxr:client-l:1.0.1`
-- **Maven (latest release)**: `com.rokid.cxr:client-l:1.0.4` (2026-06-18)
+- **Maven (latest release)**: `com.rokid.cxr:client-l:1.1.2` (checked 2026-12-17; not covered by this reference)
+- **Maven (latest 1.0.x release)**: `com.rokid.cxr:client-l:1.0.4` (2026-06-18)
 - **Repository**: `https://maven.rokid.com/repository/maven-public/`
 - **minSdk (1.0.1–1.0.2)**: 28 | **minSdk (1.0.3+)**: 31 (per official docs at `developerdoc.rokid.com`)
 - **targetSdk**: not declared in AAR manifest from v1.0.4 onward (was 28 in v1.0.1–1.0.3)
