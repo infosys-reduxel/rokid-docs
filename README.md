@@ -316,7 +316,8 @@ The **CXR-S SDK** is the on-device development toolkit running on YodaOS-Sprite,
 
 | Property | Value |
 |----------|-------|
-| **Maven Artifact** | `com.rokid.cxr:cxr-service-bridge:1.0` |
+| **Maven Artifact (documented)** | `com.rokid.cxr:cxr-service-bridge:1.0` |
+| **Maven Artifact (latest, undocumented)** | `com.rokid.cxr:cxr-service-bridge:1.13` (per `maven-metadata.xml`, checked 2026-12-17; `client-l:1.1.2` still depends on the `1.0-20260715.121510-107` snapshot) |
 | **Classes** | 16 classes, 6 decompiled files |
 
 **Capabilities:**
@@ -346,19 +347,23 @@ The **CXR-L SDK** is for building **standalone apps that replace the default Rok
 | Property | Value |
 |----------|-------|
 | **Maven Artifact (current decompile)** | `com.rokid.cxr:client-l:1.0.1` |
-| **Maven Artifact (latest)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
+| **Maven Artifact (latest)** | `com.rokid.cxr:client-l:1.1.2` (portal changelog 2026-09-08; architecture rewrite, see release notes) |
+| **Maven Artifact (latest 1.0.x)** | `com.rokid.cxr:client-l:1.0.4` (2026-06-18) |
 | **Size** | 70,543 bytes (1.0.4 AAR); 65,494 bytes (1.0.3 AAR) |
-| **Min SDK** | 28 (1.0.1–1.0.2) / **31** (1.0.3+) |
-| **Target SDK** | 28 (1.0.1–1.0.3); not declared in AAR from 1.0.4 |
+| **Min SDK** | 28 (1.0.1–1.0.2) / **31** (1.0.3–1.0.4) / 28 (1.1.2, per official docs) |
+| **Target SDK** | 28 (1.0.1–1.0.3); not declared in AAR from 1.0.4; official 1.1.2 docs recommend 34 |
 | **Dependencies (1.0.3–1.0.4)** | cxr-service-bridge 1.0-20260522.063600-105, Kotlin stdlib 1.6.0, Gson 2.10.1 |
+| **Dependencies (1.1.2)** | cxr-service-bridge 1.0-20260715.121510-107, Kotlin stdlib 1.9.0, Gson 2.10.1, kotlinx-coroutines-android 1.9.0 |
 | **Repository** | `https://maven.rokid.com/repository/maven-public/` |
 
-**Entry Point:**
+**Entry Point (1.0.x):**
 ```kotlin
 class CXRLink(context: Context) : ExternalAppClient(context)
 ```
 
 `CXRLink` extends `ExternalAppClient`, which binds to `IMediaStreamService` via Android AIDL for media streaming and AI app integration.
+
+From 1.1.x the entry point is `CxrSessionManager` (session-manager API with a five-state lifecycle); the API reference below has not yet been refreshed for it.
 
 > [Full API reference](cxr-l/api-reference.md) · [Release notes](cxr-l/release-notes.md)
 
@@ -386,7 +391,7 @@ For apps that run directly on the glasses **without any CXR SDK** -- plain, side
 | **Target** | YodaOS-Sprite (Android 12, Go-edition) |
 | **Display viewport** | 480 × 640 px |
 | **Connectivity** | ADB over the dedicated developer cable (the in-box charge cable is charge-only); enable ADB via the Rokid AI mobile app |
-| **Doc version** | v0.0.1 (2026-03-01) |
+| **Doc version** | v0.0.1 (2026-03-01) documented here; upstream is now v1.0.0 (2026-06-05) — see the note in the development guide |
 
 YodaOS-Sprite reserves some interactions that bare-metal apps **cannot** override (long-press the touchpad to enter the AI module, double-click for back, top button for photo, long-press top button for video). All other buttons and touchpad gestures are delivered as system broadcast Intents.
 
