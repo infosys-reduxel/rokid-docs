@@ -331,3 +331,8 @@ glossaries:
       to: "swipe back"
     - from: "权限"
       to: "permission"
+    - from: "拾音模式"
+      to: "pickup mode"
+      note: "Microphone pickup mode. The CXR-M v1.1.0 intro also writes it as '试音模式', apparently a typo."
+    - from: "回连"
+      to: "reconnect"
